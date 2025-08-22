@@ -1,0 +1,42 @@
+{
+  "dashboard_settings": {
+    "title": "Textile Manufacturing Sustainability Dashboard",
+    "company_name": "EcoTextile",
+    "refresh_interval": 30000,
+    "auto_alerts": true,
+    "theme": "light"
+  },
+  "thresholds": {
+    "energy_consumption_max": 10.0,
+    "energy_consumption_warning": 9.0,
+    "water_usage_max": 280,
+    "water_usage_warning": 250,
+    "waste_generation_max": 55,
+    "waste_generation_warning": 50,
+    "co2_emissions_max": 3.5,
+    "co2_emissions_warning": 3.0,
+    "recycling_rate_min": 70,
+    "recycling_rate_warning": 75
+  },
+  "units": {
+    "energy": "kWh/kg",
+    "water": "L/kg", 
+    "waste": "kg/ton",
+    "emissions": "kg CO2/kg",
+    "recycling": "%"
+  },
+  "facilities": [
+    "Spinning Unit",
+    "Weaving Unit", 
+    "Dyeing Unit",
+    "Finishing Unit",
+    "Packaging Unit"
+  ],
+  "compliance_standards": [
+    "ISO 14001",
+    "OEKO-TEX Standard 100",
+    "GOTS Certification", 
+    "ZDHC MRSL",
+    "Cradle to Cradle"
+  ]
+}

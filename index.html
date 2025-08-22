@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainability Dashboard - Textile Manufacturing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Mobile menu overlay -->
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>EcoTextile</span>
+            </div>
+            <button id="sidebar-close" class="sidebar-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#monitoring" class="nav-item" data-section="monitoring">
+                <i class="fas fa-chart-line"></i>
+                <span>Real-time Monitoring</span>
+            </a>
+            <a href="#trends" class="nav-item" data-section="trends">
+                <i class="fas fa-trending-up"></i>
+                <span>Historical Trends</span>
+            </a>
+            <a href="#facilities" class="nav-item" data-section="facilities">
+                <i class="fas fa-building"></i>
+                <span>Facilities</span>
+            </a>
+            <a href="#goals" class="nav-item" data-section="goals">
+                <i class="fas fa-bullseye"></i>
+                <span>Sustainability Goals</span>
+            </a>
+            <a href="#compliance" class="nav-item" data-section="compliance">
+                <i class="fas fa-shield-alt"></i>
+                <span>Compliance</span>
+            </a>
+            <a href="#reports" class="nav-item" data-section="reports">
+                <i class="fas fa-file-alt"></i>
+                <span>Reports</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button id="menu-toggle" class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search metrics, facilities..." />
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn" id="refresh-btn" title="Refresh Data">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button class="action-btn" id="notifications" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/32x32/2C7A7B/FFFFFF?text=SH" alt="User" />
+                    <span>Sustainability Head</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div id="dashboard-content" class="content">
+
+            <!-- Overview Section -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h2>Sustainability Dashboard</h2>
+                    <div class="last-updated">
+                        Last updated: <span id="last-updated">2025-08-20 18:11:00</span>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card energy">
+                        <div class="kpi-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Energy Consumption</h3>
+                            <div class="kpi-value">
+                                <span class="value" id="energy-value">8.5</span>
+                                <span class="unit">kWh/kg</span>
+                            </div>
+                            <div class="kpi-change positive" id="energy-change">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>-2.3%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-chart" id="energy-chart"></div>
+                    </div>
+
+                    <div class="kpi-card water">
+                        <div class="kpi-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Water Usage</h3>
+                            <div class="kpi-value">
+                                <span class="value" id="water-value">220</span>
+                                <span class="unit">L/kg</span>
+                            </div>
+                            <div class="kpi-change negative" id="water-change">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+1.2%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-chart" id="water-chart"></div>
+                    </div>
+
+                    <div class="kpi-card waste">
+                        <div class="kpi-icon">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Waste Generation</h3>
+                            <div class="kpi-value">
+                                <span class="value" id="waste-value">45</span>
+                                <span class="unit">kg/ton</span>
+                            </div>
+                            <div class="kpi-change positive" id="waste-change">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>-3.1%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-chart" id="waste-chart"></div>
+                    </div>
+
+                    <div class="kpi-card emissions">
+                        <div class="kpi-icon">
+                            <i class="fas fa-smog"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>CO₂ Emissions</h3>
+                            <div class="kpi-value">
+                                <span class="value" id="emissions-value">2.8</span>
+                                <span class="unit">kg/kg</span>
+                            </div>
+                            <div class="kpi-change negative" id="emissions-change">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+0.8%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-chart" id="emissions-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Real-time Monitoring -->
+                <div class="monitoring-section">
+                    <h3>Real-time Monitoring</h3>
+                    <div class="alert-panel" id="alert-panel">
+                        <!-- Alerts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Historical Trends</h3>
+                            <div class="chart-controls">
+                                <select id="timeRange">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                    <option value="365">Last year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Monitoring Section -->
+            <section id="monitoring" class="section">
+                <div class="section-header">
+                    <h2>Real-time Monitoring</h2>
+                    <div class="status-indicator online">
+                        <span class="status-dot"></span>
+                        System Online
+                    </div>
+                </div>
+
+                <div class="monitoring-grid">
+                    <div class="monitor-card">
+                        <h4>Current Production Status</h4>
+                        <div class="production-status">
+                            <div class="status-item">
+                                <span class="label">Production Line 1</span>
+                                <span class="status running">Running</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Production Line 2</span>
+                                <span class="status running">Running</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="label">Production Line 3</span>
+                                <span class="status maintenance">Maintenance</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-card">
+                        <h4>Anomaly Detection</h4>
+                        <div class="anomaly-list" id="anomaly-list">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Facilities Section -->
+            <section id="facilities" class="section">
+                <div class="section-header">
+                    <h2>Facility Breakdown</h2>
+                </div>
+
+                <div class="facility-grid">
+                    <div class="chart-container">
+                        <canvas id="facilityChart"></canvas>
+                    </div>
+                    <div class="facility-list" id="facility-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sustainability Goals Section -->
+            <section id="goals" class="section">
+                <div class="section-header">
+                    <h2>Sustainability Goals</h2>
+                </div>
+
+                <div class="goals-grid" id="goals-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Compliance Section -->
+            <section id="compliance" class="section">
+                <div class="section-header">
+                    <h2>Compliance Dashboard</h2>
+                </div>
+
+                <div class="compliance-grid" id="compliance-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports & Analytics</h2>
+                </div>
+
+                <div class="reports-content">
+                    <div class="report-actions">
+                        <button class="btn primary" id="generate-report">
+                            <i class="fas fa-file-pdf"></i>
+                            Generate PDF Report
+                        </button>
+                        <button class="btn secondary" id="export-data">
+                            <i class="fas fa-download"></i>
+                            Export Data
+                        </button>
+                    </div>
+
+                    <div class="cost-impact-section">
+                        <h3>Cost Impact Analysis</h3>
+                        <div class="cost-cards">
+                            <div class="cost-card">
+                                <h4>Current Monthly Cost</h4>
+                                <div class="cost-value">$1,247.50</div>
+                            </div>
+                            <div class="cost-card">
+                                <h4>Potential Savings</h4>
+                                <div class="cost-value savings">$312.80</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

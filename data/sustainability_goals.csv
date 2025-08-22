@@ -1,0 +1,5 @@
+category,target,current_progress,target_value,current_value,unit
+Energy Efficiency,Reduce energy consumption by 15% by 2025,68,7.2,8.5,kWh/kg
+Water Conservation,Reduce water usage by 25% by 2025,45,165.0,220.0,L/kg
+Waste Reduction,Achieve 90% recycling rate,83,90.0,75.0,%
+Carbon Footprint,Achieve carbon neutrality by 2030,52,0.0,2.8,kg CO2/kg
